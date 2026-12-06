@@ -1,7 +1,17 @@
 # ContextSign AI — Context-Aware ASL Pose Generation
 
-> **Research prototype.** No training results exist on real data. All executed tests use synthetic data only.
-> See [FINAL_AUDIT.md](FINAL_AUDIT.md) for a full honest audit of project status.
+> **Research prototype — two subprojects with different status.** Read this before citing anything.
+>
+> - **`ContextSign AI` (this README, pose *generation*):** design + synthetic smoke tests only.
+>   **No** training on real How2Sign data, **no** trained checkpoints (all weights random),
+>   **no** human evaluation. No ASL-quality claims.
+> - **`SignLingo-AI-Mini/` (pose *retrieval*):** a real, separately-scoped prototype trained
+>   and evaluated on 450 How2Sign validation clips. It has honest retrieval metrics
+>   (Recall@k / MRR) — **not** ASL-quality claims, and human signer evaluation is still pending.
+>   See [SignLingo-AI-Mini/README.md](SignLingo-AI-Mini/README.md#conclusion).
+>
+> See [CONCLUSION.md](CONCLUSION.md) for the consolidated final statement and
+> [FINAL_AUDIT.md](FINAL_AUDIT.md) for a full honest audit of project status.
 
 ---
 
@@ -281,14 +291,28 @@ Research/
 
 ## Limitations Disclaimer
 
-This project is a **research prototype** at an early stage. The following must be clearly understood:
+This repository contains **two distinct prototypes**; do not mix their claims.
 
-1. **No real training has occurred.** All model weights are randomly initialized. No How2Sign pose data has been used for training.
-2. **No checkpoints exist.** The model cannot generate meaningful ASL poses in its current state.
+### A. ContextSign AI (pose generation — this README)
+
+1. **No real training has occurred.** All model weights are randomly initialized. No How2Sign pose data has been used for training this model.
+2. **No checkpoints exist.** The generator cannot produce meaningful ASL poses in its current state.
 3. **Smoke tests use synthetic data only.** Unit tests confirm code correctness, not model quality.
 4. **Pose files are not included** in the standard How2Sign distribution and must be extracted.
-5. **Human evaluation has not been conducted.** Any human evaluation protocol described is a plan, not a result.
-6. **No claims about ASL quality can be made** without trained models evaluated by qualified ASL signers.
+5. **Human evaluation has not been conducted** for this system.
+
+### B. SignLingo AI Mini (pose retrieval — `SignLingo-AI-Mini/`)
+
+6. **This subtree IS trained and evaluated on real data** — a dual-encoder ranker trained with InfoNCE on 450 real How2Sign validation clips, with real retrieval metrics in `SignLingo-AI-Mini/models/eval_results.json`.
+7. **Those metrics are retrieval metrics (Recall@k, MRR), not text-generation or ASL-quality metrics.** No BLEU is reported because the system retrieves poses; it does not generate text.
+8. **The trained ranker did not beat the fixed baseline on the meaningful `ctx-only` ablation**, so context-aware training is not shown to help.
+9. **Human signer evaluation is still pending** — the evaluation kit exists but no ratings have been collected.
+
+### Claims that may NOT be made
+
+- No claim that generated ASL is correct, natural, or usable.
+- No claim that context-aware modeling improves generation or retrieval.
+- No claim of accessibility readiness. Both systems require evaluation by qualified ASL signers.
 
 See [FINAL_AUDIT.md](FINAL_AUDIT.md) for the complete honest audit.
 
