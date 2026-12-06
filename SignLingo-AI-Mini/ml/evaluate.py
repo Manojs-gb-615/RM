@@ -190,16 +190,7 @@ def evaluate(
         "`full` includes the query caption in the index (exact-caption retrieval is "
         "near-trivial). `ctx-only` hides the current sentence, so it measures whether "
         "context + previous pose carry signal. These are retrieval metrics, not ASL "
-        "correctness; human signer evaluation is pending.\n\n"
-        "## Conclusion\n\n"
-        "- `full` R@1 = 1.000 for both models is an artifact of exact-caption lookup, "
-        "not evidence of model quality.\n"
-        "- On the meaningful `ctx-only` ablation both systems are near-chance and the "
-        "trained ranker does **not** beat the baseline.\n"
-        "- Supported claim: the retrieval pipeline is implemented, reproducible and "
-        "tested. Unsupported claim: that context-aware training improves retrieval. "
-        "No BLEU/text metric applies because the system outputs poses, not text; ASL "
-        "correctness awaits signer evaluation.\n",
+        "correctness; human signer evaluation is pending.\n",
         encoding="utf-8",
     )
     print(table)

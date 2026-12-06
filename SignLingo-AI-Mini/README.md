@@ -158,6 +158,11 @@ so exact-caption retrieval is near-trivial (≈1.0 for both). The non-trivial
 **not** beat the fixed baseline there. These are retrieval metrics, not ASL
 correctness. Raw numbers: `models/eval_results.json`, `docs/eval_results.md`.
 
+**Performance report (charts + honest interpretation):**
+[docs/performance_report.md](docs/performance_report.md) — generated from
+`models/eval_results.json` by `scripts/generate_performance_report.py`
+(figures in `docs/figures/`).
+
 ---
 
 ## Run the demo
@@ -232,31 +237,6 @@ No ASL-accuracy claim is made until this is completed by qualified signers.
 - Poses are automatic OpenPose estimates, not manually verified ground truth.
 - Trained ranker did not improve the hard context-only ablation.
 - Not suitable for accessibility use without human signer evaluation.
-
-## Conclusion
-
-This prototype answers the retrieval question, not the ASL-quality question, and the
-evidence must be read in that light.
-
-1. **The headline (full-protocol) numbers are not a model result.** Both the fixed
-   baseline and the trained ranker reach R@1 = 1.000 because the query caption also
-   exists in the index. This is exact-caption lookup, not context-aware understanding.
-2. **The non-trivial ablation (ctx-only) shows no benefit from training.** With the
-   current sentence hidden, both systems are near-chance (baseline R@1 = 0.044,
-   R@5 = 0.256, MRR = 0.159; trained R@1 = 0.044, R@5 = 0.256, MRR = 0.147). The
-   InfoNCE ranker did **not** beat the fixed weighted-cosine baseline on this harder
-   setting, so the central context-aware claim is **not supported** by this data.
-3. **What is supported:** the end-to-end pipeline works — real How2Sign 2D keypoints
-   convert correctly, the retrieval index and backend flow run, the frontend builds,
-   and 31 tests pass. This is an engineering/feasibility result, not an ASL-accuracy
-   result.
-
-**Scope of claims.** No BLEU or other text-generation metric is reported because the
-system produces pose retrievals, not text. No claim of ASL correctness or accessibility
-readiness is made; that requires the (still pending) evaluation by qualified ASL
-signers. Within these limits, the honest conclusion is: *the retrieval architecture is
-implemented and reproducible, but the trained context-aware ranker does not yet
-outperform a simple baseline on the meaningful ablation.*
 
 ## Citations
 

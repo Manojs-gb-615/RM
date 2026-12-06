@@ -8,10 +8,9 @@
 > - **`SignLingo-AI-Mini/` (pose *retrieval*):** a real, separately-scoped prototype trained
 >   and evaluated on 450 How2Sign validation clips. It has honest retrieval metrics
 >   (Recall@k / MRR) — **not** ASL-quality claims, and human signer evaluation is still pending.
->   See [SignLingo-AI-Mini/README.md](SignLingo-AI-Mini/README.md#conclusion).
+>   See [SignLingo-AI-Mini/README.md](SignLingo-AI-Mini/README.md).
 >
-> See [CONCLUSION.md](CONCLUSION.md) for the consolidated final statement and
-> [FINAL_AUDIT.md](FINAL_AUDIT.md) for a full honest audit of project status.
+> See [FINAL_AUDIT.md](FINAL_AUDIT.md) for a full honest audit of project status.
 
 ---
 
